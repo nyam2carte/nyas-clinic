@@ -1,0 +1,1410 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ja">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>にゃーす♡くりにっく</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap');
+
+:root {
+
+  --pink:#f28bb4;
+
+  --dark:#d96698;
+
+  --pale:#fff0f6;
+
+  --line:#f8d5e3;
+
+  --text:#79596a;
+
+  --white:#fff;
+
+}
+
+* { box-sizing:border-box; }
+
+body {
+
+  margin:0;
+
+  font-family:'Zen Maru Gothic',sans-serif;
+
+  background:#fff9fc;
+
+  color:var(--text);
+
+}
+
+header {
+
+  background:#fff;
+
+  border-bottom:2px solid var(--line);
+
+  padding:15px;
+
+  text-align:center;
+
+  position:sticky;
+
+  top:0;
+
+  z-index:5;
+
+}
+
+.logo {
+
+  color:var(--dark);
+
+  font-size:21px;
+
+  font-weight:900;
+
+}
+
+nav {
+
+  display:flex;
+
+  overflow-x:auto;
+
+  gap:7px;
+
+  padding:12px;
+
+  background:#fff;
+
+  justify-content:flex-start;
+
+}
+
+nav button {
+
+  flex-shrink:0;
+
+  border:1px solid var(--line);
+
+  background:#fff5f9;
+
+  color:var(--dark);
+
+  padding:9px 14px;
+
+  border-radius:25px;
+
+  font-weight:bold;
+
+  font-family:inherit;
+
+}
+
+nav button.active, .main-btn {
+
+  background:var(--pink);
+
+  color:white;
+
+}
+
+main {
+
+  max-width:800px;
+
+  margin:auto;
+
+  padding:20px 15px 60px;
+
+}
+
+.page { display:none; }
+
+.page.active { display:block; }
+
+.hero {
+
+  background:linear-gradient(135deg,#ffe1ed,#fff7fb,#ffeaf3);
+
+  border-radius:25px;
+
+  padding:55px 15px;
+
+  text-align:center;
+
+  margin-bottom:25px;
+
+}
+
+.hero h1 {
+
+  color:var(--dark);
+
+  font-size:clamp(27px,7vw,43px);
+
+  margin:15px 0;
+
+}
+
+.hero p { line-height:2; }
+
+.ears { font-size:38px; }
+
+.tag {
+
+  display:inline-block;
+
+  background:white;
+
+  color:var(--dark);
+
+  border:1px solid var(--line);
+
+  border-radius:30px;
+
+  padding:6px 16px;
+
+  font-size:12px;
+
+}
+
+h2 {
+
+  text-align:center;
+
+  color:var(--dark);
+
+  margin-top:30px;
+
+}
+
+.sub {
+
+  text-align:center;
+
+  color:#c391a7;
+
+  font-size:12px;
+
+  margin-bottom:25px;
+
+}
+
+.card {
+
+  background:white;
+
+  border:1px solid var(--line);
+
+  border-radius:18px;
+
+  padding:20px;
+
+  margin:15px 0;
+
+  box-shadow:0 4px 14px #f8e5ed;
+
+}
+
+.card h3 { color:var(--dark); margin-top:0; }
+
+input,select,textarea {
+
+  width:100%;
+
+  padding:12px;
+
+  border:1px solid #edc9d9;
+
+  border-radius:10px;
+
+  font-family:inherit;
+
+  margin:7px 0 15px;
+
+  background:white;
+
+  color:var(--text);
+
+}
+
+textarea { min-height:90px; resize:vertical; }
+
+label {
+
+  font-size:13px;
+
+  font-weight:bold;
+
+  color:var(--dark);
+
+}
+
+button {
+
+  cursor:pointer;
+
+  font-family:inherit;
+
+}
+
+.main-btn,.sub-btn,.danger-btn {
+
+  border:0;
+
+  border-radius:25px;
+
+  padding:12px 20px;
+
+  font-weight:bold;
+
+  margin:4px;
+
+}
+
+.sub-btn {
+
+  background:#fff0f6;
+
+  color:var(--dark);
+
+  border:1px solid var(--line);
+
+}
+
+.danger-btn {
+
+  background:#fff0f0;
+
+  color:#c65e70;
+
+}
+
+button:disabled { opacity:.45; }
+
+.center { text-align:center; }
+
+.notice {
+
+  background:#fff3f8;
+
+  padding:13px;
+
+  border-left:4px solid var(--pink);
+
+  border-radius:9px;
+
+  font-size:13px;
+
+  line-height:1.8;
+
+}
+
+.news-date { color:#b78ca0; font-size:12px; }
+
+.news-label {
+
+  display:inline-block;
+
+  background:#ffe8f1;
+
+  color:var(--dark);
+
+  padding:4px 10px;
+
+  border-radius:15px;
+
+  font-size:11px;
+
+}
+
+.ticket {
+
+  background:linear-gradient(135deg,#fff0f6,#fff);
+
+  border:2px dashed #f2a5c3;
+
+  border-radius:20px;
+
+  padding:22px;
+
+  text-align:center;
+
+}
+
+.ticket h2 { margin-top:5px; }
+
+.points {
+
+  color:var(--dark);
+
+  font-size:34px;
+
+  font-weight:900;
+
+}
+
+.record {
+
+  border-bottom:1px dashed var(--line);
+
+  padding:12px 0;
+
+  font-size:13px;
+
+}
+
+.small { font-size:12px; color:#aa8999; }
+
+footer {
+
+  background:#ffeaf2;
+
+  text-align:center;
+
+  padding:30px 10px;
+
+  color:#b77f98;
+
+  font-size:12px;
+
+}
+
+hr { border:0; border-top:1px solid var(--line); }
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <div class="logo">🐾 にゃーす♡くりにっく</div>
+
+  <div class="small">CAT NURSE CAFE</div>
+
+</header>
+
+<nav id="nav">
+
+  <button class="active" data-page="top">TOP</button>
+
+  <button data-page="about">ABOUT</button>
+
+  <button data-page="menu">MENU</button>
+
+  <button data-page="news">NEWS</button>
+
+  <button data-page="rule">RULE</button>
+
+  <button data-page="register">会員登録</button>
+
+  <button data-page="ticket">診察券</button>
+
+  <button data-page="admin">管理者</button>
+
+</nav>
+
+<main>
+
+<!-- TOP -->
+
+<section id="top" class="page active">
+
+  <div class="hero">
+
+    <div class="ears">♡ 🐱 ♡</div>
+
+    <span class="tag">WELCOME TO OUR CLINIC</span>
+
+    <h1>にゃーす♡くりにっく</h1>
+
+    <p>
+
+      ようこそ、かわいい患者さま♡<br>
+
+      猫耳ナースたちがあなたをお待ちしています。<br>
+
+      ここで素敵なひとときを過ごしませんか？
+
+    </p>
+
+    <button class="main-btn" onclick="showPage('about')">診療所について ♡</button>
+
+    <button class="sub-btn" onclick="showPage('register')">会員登録はこちら</button>
+
+  </div>
+
+  <div class="card center">
+
+    <h3>♡ NEWS ♡</h3>
+
+    <div id="topNews"></div>
+
+    <button class="sub-btn" onclick="showPage('news')">お知らせ一覧を見る</button>
+
+  </div>
+
+  <div class="card center">
+
+    <h3>🐾 ご来院ありがとうございます</h3>
+
+    <p>みんなで楽しく交流しましょう♡</p>
+
+  </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="page">
+
+  <h2>ABOUT</h2>
+
+  <div class="sub">♡ 当診療所について ♡</div>
+
+  <div class="card">
+
+    <h3>🐱 にゃーす♡くりにっくとは？</h3>
+
+    <p>
+
+      猫耳ナースと患者さまをモチーフにした、
+
+      メイドカフェ風の全夢ハントです。
+
+      キャストとお客さんになりきって、
+
+      楽しい交流をお楽しみください♡
+
+    </p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>🎀 コンセプト</h3>
+
+    <p>かわいい・あまい・ときめきいっぱいの診療所を目指しています。</p>
+
+  </div>
+
+</section>
+
+<!-- MENU -->
+
+<section id="menu" class="page">
+
+  <h2>MENU</h2>
+
+  <div class="sub">♡ 診療所のメニュー ♡</div>
+
+  <div class="notice">メニュー内容は準備中です。決まり次第こちらに掲載します♡</div>
+
+  <div class="card">
+
+    <h3>♡ MENU 01</h3>
+
+    <p>にゃんこナースの特製オムライス ケチャップでお絵描き付き
+きゅん♡きゅんハートカレー ハート型ライスのカレー
+おくすりいちごパンケーキ いちごとクリームのパンケーキ
+ねこみみクリームパスタ クリームソースのパスタ
+とろける♡桃色パフェ 桃色をイメージしたパフェ
+ナースの休憩時間プレート お菓子や軽食の盛り合わせ</p>
+
+  </div>
+
+  <div class="card">
+
+    <h3>♡ MENU 02</h3>
+
+    <p>いちごのおくすりミルク いちごミルク
+ぴんく♡ぽーしょん ピンク色のソーダ
+にゃんこクリームソーダ クリームソーダ
+桃色ナースティー ピーチティー
+天使のホワイトミルク ミルクドリンク
+きらきら処方箋ソーダ キラキラした見た目のソーダ</p>
+
+    <h3>♡ MENU 03</h3>
+
+    <p>はじめまして♡チェキ キャストとの記念チェキ
+にゃんにゃん♡ツーショット お客さんとキャストのツーショット
+らくがき処方箋チェキ 手書きメッセージ・装飾付き
+きゅるきゅるデコチェキ ハートやリボンのデコレーション
+秘密のカルテチェキ キャストからのひとこと付き
+推しナース♡記念チェキ 推しキャストとの記念撮影</p>
+    
+  </div>
+
+</section>
+
+<!-- NEWS -->
+
+<section id="news" class="page">
+
+  <h2>NEWS</h2>
+
+  <div class="sub">♡ 診療所からのお知らせ ♡</div>
+
+  <div id="newsList"></div>
+
+</section>
+
+<!-- RULE -->
+
+<section id="rule" class="page">
+
+  <h2>RULE</h2>
+
+  <div class="sub">♡ ご利用のお約束 ♡</div>
+
+  <div class="card">
+
+    <h3>📋 お約束</h3>
+
+    <ul>
+
+      <li>♡可能事項♡
+ガチハント、マブハント、同伴、デキレ（かくれんぼ必須）、創作の使い回し（未成立のみ）、凸待ち、逆凸、版権同士の成立（他界隈のみ）、簡易的絵文字（；；、♩、♡、＞＜等）、不可事項以外の常識範囲内であるもの
+
+♥不可能事項♥
+有無問わずの絵文字･スタンプの使用、ボイメ、画像･動画（チェキメニューなどはＯＫ）、無言着席、壁建て、3次元姿見･略語の使用、その他常識外れの言動や行動</li>
+
+      <li>🐱特殊ルール🐱
+      お客さんからキャストへのハント限定♡キャストに500pt使って宣戦布告、1000pt使った時点でハントが解禁！
+      大好きなキャストを自分のものに♥</li>
+
+    </ul>
+
+  </div>
+
+</section>
+
+<!-- REGISTER -->
+
+<section id="register" class="page">
+
+  <h2>MEMBER REGISTER</h2>
+
+  <div class="sub">♡ 新規会員登録 ♡</div>
+
+  <div class="card">
+
+    <label>会員種別</label>
+
+    <select id="regType">
+
+      <option value="お客さん">♡ お客さん</option>
+
+      <option value="キャスト">🐱 キャスト</option>
+
+    </select>
+
+    <label>お名前</label>
+
+    <input id="regName" placeholder="お名前を入力">
+
+    <label>ふりがな</label>
+
+    <input id="regKana" placeholder="ふりがなを入力">
+
+    <button class="main-btn" onclick="registerMember()">登録する ♡</button>
+
+    <p class="small">登録した情報はこのブラウザ内に保存されます。</p>
+
+  </div>
+
+  <div id="registerResult"></div>
+
+</section>
+
+<!-- TICKET -->
+
+<section id="ticket" class="page">
+
+  <h2>MY TICKET</h2>
+
+  <div class="sub">♡ あなたの診察券 ♡</div>
+
+  <div class="card">
+
+    <label>診察券を確認する会員を選択</label>
+
+    <select id="ticketMember" onchange="renderTicket()">
+
+      <option value="">会員を選択してください</option>
+
+    </select>
+
+  </div>
+
+  <div id="ticketView">
+
+    <div class="notice">会員登録後、ここから診察券を確認できます♡</div>
+
+  </div>
+
+</section>
+
+<!-- ADMIN -->
+
+<section id="admin" class="page">
+
+  <h2>ADMIN ROOM</h2>
+
+  <div class="sub">♡ 管理者専用ページ ♡</div>
+
+  <div id="adminLogin" class="card">
+
+    <h3>🔐 管理者ログイン</h3>
+
+    <label>管理者パスワード</label>
+
+    <input id="adminPassword" type="password" placeholder="パスワード">
+
+    <button class="main-btn" onclick="adminLogin()">ログイン</button>
+
+    <p class="small">試作品の仮パスワード：nyas1234</p>
+
+  </div>
+
+  <div id="adminPanel" style="display:none">
+
+    <div class="card">
+
+      <h3>♡ 管理者メニュー</h3>
+
+      <button class="sub-btn" onclick="adminTab('members')">会員管理</button>
+
+      <button class="sub-btn" onclick="adminTab('points')">ポイント登録</button>
+
+      <button class="sub-btn" onclick="adminTab('newsAdmin')">お知らせ管理</button>
+
+      <button class="danger-btn" onclick="adminLogout()">ログアウト</button>
+
+    </div>
+
+    <!-- MEMBERS -->
+
+    <div id="members" class="adminTab card">
+
+      <h3>🐱 会員一覧</h3>
+
+      <div id="memberList"></div>
+
+    </div>
+
+    <!-- POINTS -->
+
+    <div id="points" class="adminTab card" style="display:none">
+
+      <h3>♡ ポイント登録</h3>
+
+      <label>お客さん</label>
+
+      <select id="pointCustomer"></select>
+
+      <label>利用したキャスト</label>
+
+      <select id="pointCast"></select>
+
+      <label>使用ポイント</label>
+
+      <input id="pointAmount" type="number" min="1" placeholder="例：100">
+
+      <label>メモ（任意）</label>
+
+      <input id="pointMemo" placeholder="例：チェキ・ドリンクなど">
+
+      <button class="main-btn" onclick="addPoint()">ポイントを登録する ♡</button>
+
+      <hr>
+
+      <h3>登録済みポイント履歴</h3>
+
+      <div id="adminPointList"></div>
+
+    </div>
+
+    <!-- NEWS ADMIN -->
+
+    <div id="newsAdmin" class="adminTab card" style="display:none">
+
+      <h3>📢 お知らせ管理</h3>
+
+      <input type="hidden" id="editNewsId">
+
+      <label>お知らせのタイトル</label>
+
+      <input id="newsTitle" placeholder="タイトル">
+
+      <label>カテゴリー</label>
+
+      <select id="newsCategory">
+
+        <option>INFO</option>
+
+        <option>重要</option>
+
+        <option>EVENT</option>
+
+        <option>募集</option>
+
+      </select>
+
+      <label>本文</label>
+
+      <textarea id="newsBody" placeholder="お知らせの内容"></textarea>
+
+      <button class="main-btn" onclick="saveNews()">保存する ♡</button>
+
+      <button class="sub-btn" onclick="clearNewsForm()">入力をクリア</button>
+
+      <hr>
+
+      <h3>掲載中のお知らせ</h3>
+
+      <div id="adminNewsList"></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+
+  ♡ にゃーす♡くりにっく ♡<br>
+
+  Thank you for visiting our clinic.
+
+</footer>
+
+<script>
+
+const KEY = "nyas_clinic_demo_v1";
+
+const ADMIN_PASSWORD = "nyas1234";
+
+let data = loadData();
+
+let adminOpen = false;
+
+function loadData() {
+
+  try {
+
+    const saved = JSON.parse(localStorage.getItem(KEY));
+
+    if (saved) return saved;
+
+  } catch(e) {}
+
+  return {
+
+    members: [],
+
+    points: [],
+
+    news: [
+
+      {
+
+        id: 1,
+
+        title: "にゃーす♡くりにっくへようこそ！",
+
+        category: "INFO",
+
+        body: "診療所のページがオープンしました♡",
+
+        date: new Date().toLocaleDateString("ja-JP")
+
+      }
+
+    ]
+
+  };
+
+}
+
+function saveData() {
+
+  localStorage.setItem(KEY, JSON.stringify(data));
+
+}
+
+function esc(value) {
+
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+
+    '"':"&quot;","'":"&#39;"
+
+  })[c]);
+
+}
+
+function showPage(id) {
+
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(b => {
+
+    b.classList.toggle("active", b.dataset.page === id);
+
+  });
+
+  renderAll();
+
+  window.scrollTo(0,0);
+
+}
+
+document.querySelectorAll("nav button").forEach(btn => {
+
+  btn.addEventListener("click", () => showPage(btn.dataset.page));
+
+});
+
+function registerMember() {
+
+  const type = document.getElementById("regType").value;
+
+  const name = document.getElementById("regName").value.trim();
+
+  const kana = document.getElementById("regKana").value.trim();
+
+  if (!name || !kana) {
+
+    alert("名前とふりがなを入力してね！");
+
+    return;
+
+  }
+
+  const member = {
+
+    id: Date.now().toString(),
+
+    type, name, kana,
+
+    number: "NY-" + Math.random().toString(36).slice(2,8).toUpperCase(),
+
+    date: new Date().toLocaleDateString("ja-JP")
+
+  };
+
+  data.members.push(member);
+
+  saveData();
+
+  document.getElementById("registerResult").innerHTML =
+
+    `<div class="card center">
+
+      <h3>🎀 登録完了！</h3>
+
+      <p>${esc(name)} さん、ようこそ♡</p>
+
+      <p>会員番号：${esc(member.number)}</p>
+
+      <button class="main-btn" onclick="showPage('ticket')">診察券を見る</button>
+
+    </div>`;
+
+  document.getElementById("regName").value = "";
+
+  document.getElementById("regKana").value = "";
+
+  renderAll();
+
+}
+
+function adminLogin() {
+
+  const password = document.getElementById("adminPassword").value;
+
+  if (password !== ADMIN_PASSWORD) {
+
+    alert("パスワードが違います！");
+
+    return;
+
+  }
+
+  adminOpen = true;
+
+  document.getElementById("adminLogin").style.display = "none";
+
+  document.getElementById("adminPanel").style.display = "block";
+
+  renderAll();
+
+}
+
+function adminLogout() {
+
+  adminOpen = false;
+
+  document.getElementById("adminLogin").style.display = "block";
+
+  document.getElementById("adminPanel").style.display = "none";
+
+  document.getElementById("adminPassword").value = "";
+
+}
+
+function adminTab(id) {
+
+  document.querySelectorAll(".adminTab").forEach(t => t.style.display = "none");
+
+  document.getElementById(id).style.display = "block";
+
+  renderAll();
+
+}
+
+function renderMembers() {
+
+  const el = document.getElementById("memberList");
+
+  if (!data.members.length) {
+
+    el.innerHTML = '<p class="small">まだ会員はいません。</p>';
+
+    return;
+
+  }
+
+  el.innerHTML = data.members.map(m => `
+
+    <div class="record">
+
+      <b>${esc(m.name)}</b>（${esc(m.kana)}）<br>
+
+      ${esc(m.type)} / ${esc(m.number)}<br>
+
+      <span class="small">登録日：${esc(m.date)}</span><br>
+
+      <button class="danger-btn" onclick="deleteMember('${m.id}')">削除</button>
+
+    </div>
+
+  `).join("");
+
+}
+
+function deleteMember(id) {
+
+  if (!confirm("この会員を削除しますか？関連ポイント履歴も削除されます。")) return;
+
+  data.members = data.members.filter(m => m.id !== id);
+
+  data.points = data.points.filter(p => p.customerId !== id && p.castId !== id);
+
+  saveData();
+
+  renderAll();
+
+}
+
+function renderSelects() {
+
+  const customers = data.members.filter(m => m.type === "お客さん");
+
+  const casts = data.members.filter(m => m.type === "キャスト");
+
+  document.getElementById("pointCustomer").innerHTML =
+
+    '<option value="">お客さんを選択</option>' +
+
+    customers.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+
+  document.getElementById("pointCast").innerHTML =
+
+    '<option value="">キャストを選択</option>' +
+
+    casts.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join("");
+
+  const ticket = document.getElementById("ticketMember");
+
+  const old = ticket.value;
+
+  ticket.innerHTML = '<option value="">会員を選択してください</option>' +
+
+    customers.map(m => `<option value="${m.id}">${esc(m.name)} さん</option>`).join("");
+
+  if (customers.some(m => m.id === old)) ticket.value = old;
+
+}
+
+function addPoint() {
+
+  const customerId = document.getElementById("pointCustomer").value;
+
+  const castId = document.getElementById("pointCast").value;
+
+  const amount = Number(document.getElementById("pointAmount").value);
+
+  const memo = document.getElementById("pointMemo").value.trim();
+
+  if (!customerId || !castId || !Number.isInteger(amount) || amount <= 0) {
+
+    alert("お客さん・キャスト・ポイント数を正しく入力してね！");
+
+    return;
+
+  }
+
+  data.points.push({
+
+    id: Date.now().toString(),
+
+    customerId, castId, amount, memo,
+
+    date: new Date().toLocaleDateString("ja-JP")
+
+  });
+
+  saveData();
+
+  document.getElementById("pointAmount").value = "";
+
+  document.getElementById("pointMemo").value = "";
+
+  alert("ポイントを登録したよ♡");
+
+  renderAll();
+
+}
+
+function deletePoint(id) {
+
+  if (!confirm("このポイント履歴を削除しますか？")) return;
+
+  data.points = data.points.filter(p => p.id !== id);
+
+  saveData();
+
+  renderAll();
+
+}
+
+function renderTicket() {
+
+  const id = document.getElementById("ticketMember").value;
+
+  const member = data.members.find(m => m.id === id);
+
+  const view = document.getElementById("ticketView");
+
+  if (!member) {
+
+    view.innerHTML = '<div class="notice">会員を選択してね♡</div>';
+
+    return;
+
+  }
+
+  const records = data.points.filter(p => p.customerId === id);
+
+  const total = records.reduce((sum,p) => sum + p.amount, 0);
+
+  view.innerHTML = `
+
+    <div class="ticket">
+
+      <div class="small">NYAS♡CLINIC PATIENT CARD</div>
+
+      <h2>♡ 診 察 券 ♡</h2>
+
+      <p>患者さまのお名前</p>
+
+      <h3>${esc(member.name)} さん</h3>
+
+      <p class="small">${esc(member.number)}</p>
+
+      <div class="points">${total} pt</div>
+
+      <div class="small">ご利用ポイント合計</div>
+
+    </div>
+
+    <div class="card">
+
+      <h3>♡ キャスト別ご利用履歴</h3>
+
+      ${records.length ? records.map(p => {
+
+        const cast = data.members.find(m => m.id === p.castId);
+
+        return `<div class="record">
+
+          <b>${esc(cast ? cast.name : "削除済みキャスト")}</b><br>
+
+          ${esc(p.amount)} pt　${esc(p.date)}<br>
+
+          <span class="small">${esc(p.memo)}</span>
+
+        </div>`;
+
+      }).join("") : '<p class="small">まだ利用履歴はありません。</p>'}
+
+    </div>`;
+
+}
+
+function renderNews() {
+
+  const list = document.getElementById("newsList");
+
+  const top = document.getElementById("topNews");
+
+  if (!data.news.length) {
+
+    list.innerHTML = '<p class="small">現在お知らせはありません。</p>';
+
+    top.innerHTML = '<p class="small">現在お知らせはありません。</p>';
+
+    return;
+
+  }
+
+  const sorted = [...data.news].reverse();
+
+  list.innerHTML = sorted.map(n => `
+
+    <div class="card">
+
+      <span class="news-label">${esc(n.category)}</span>
+
+      <h3>${esc(n.title)}</h3>
+
+      <div class="news-date">${esc(n.date)}</div>
+
+      <p>${esc(n.body).replace(/\n/g,"<br>")}</p>
+
+    </div>
+
+  `).join("");
+
+  top.innerHTML = sorted.slice(0,2).map(n => `
+
+    <div class="record">
+
+      <span class="news-label">${esc(n.category)}</span>
+
+      <b>${esc(n.title)}</b><br>
+
+      <span class="small">${esc(n.date)}</span>
+
+    </div>
+
+  `).join("");
+
+}
+
+function saveNews() {
+
+  const id = document.getElementById("editNewsId").value;
+
+  const title = document.getElementById("newsTitle").value.trim();
+
+  const category = document.getElementById("newsCategory").value;
+
+  const body = document.getElementById("newsBody").value.trim();
+
+  if (!title || !body) {
+
+    alert("タイトルと本文を入力してね！");
+
+    return;
+
+  }
+
+  if (id) {
+
+    const news = data.news.find(n => String(n.id) === id);
+
+    if (news) {
+
+      news.title = title;
+
+      news.category = category;
+
+      news.body = body;
+
+    }
+
+  } else {
+
+    data.news.push({
+
+      id: Date.now(),
+
+      title, category, body,
+
+      date: new Date().toLocaleDateString("ja-JP")
+
+    });
+
+  }
+
+  saveData();
+
+  clearNewsForm();
+
+  renderAll();
+
+  alert("お知らせを保存したよ♡");
+
+}
+
+function editNews(id) {
+
+  const n = data.news.find(n => String(n.id) === String(id));
+
+  if (!n) return;
+
+  document.getElementById("editNewsId").value = n.id;
+
+  document.getElementById("newsTitle").value = n.title;
+
+  document.getElementById("newsCategory").value = n.category;
+
+  document.getElementById("newsBody").value = n.body;
+
+  document.getElementById("newsTitle").scrollIntoView({behavior:"smooth"});
+
+}
+
+function deleteNews(id) {
+
+  if (!confirm("この記事を削除しますか？")) return;
+
+  data.news = data.news.filter(n => String(n.id) !== String(id));
+
+  saveData();
+
+  renderAll();
+
+}
+
+function clearNewsForm() {
+
+  document.getElementById("editNewsId").value = "";
+
+  document.getElementById("newsTitle").value = "";
+
+  document.getElementById("newsBody").value = "";
+
+  document.getElementById("newsCategory").value = "INFO";
+
+}
+
+function renderAdminNews() {
+
+  const el = document.getElementById("adminNewsList");
+
+  if (!data.news.length) {
+
+    el.innerHTML = '<p class="small">お知らせはありません。</p>';
+
+    return;
+
+  }
+
+  el.innerHTML = [...data.news].reverse().map(n => `
+
+    <div class="record">
+
+      <b>${esc(n.title)}</b><br>
+
+      <span class="small">${esc(n.category)} / ${esc(n.date)}</span><br>
+
+      <button class="sub-btn" onclick="editNews('${n.id}')">編集</button>
+
+      <button class="danger-btn" onclick="deleteNews('${n.id}')">削除</button>
+
+    </div>
+
+  `).join("");
+
+}
+
+function renderAdminPoints() {
+
+  const el = document.getElementById("adminPointList");
+
+  if (!data.points.length) {
+
+    el.innerHTML = '<p class="small">ポイント履歴はありません。</p>';
+
+    return;
+
+  }
+
+  el.innerHTML = [...data.points].reverse().map(p => {
+
+    const customer = data.members.find(m => m.id === p.customerId);
+
+    const cast = data.members.find(m => m.id === p.castId);
+
+    return `<div class="record">
+
+      お客さん：${esc(customer ? customer.name : "削除済み")}<br>
+
+      キャスト：${esc(cast ? cast.name : "削除済み")}<br>
+
+      <b>${esc(p.amount)} pt</b> / ${esc(p.date)}<br>
+
+      <span class="small">${esc(p.memo)}</span><br>
+
+      <button class="danger-btn" onclick="deletePoint('${p.id}')">履歴を削除</button>
+
+    </div>`;
+
+  }).join("");
+
+}
+
+function renderAll() {
+
+  renderNews();
+
+  renderMembers();
+
+  renderSelects();
+
+  renderTicket();
+
+  renderAdminPoints();
+
+  renderAdminNews();
+
+}
+
+renderAll();
+
+</script>
+
+</body>
+
+</html>
